@@ -108,10 +108,8 @@ def H(bm,bk,wm,wk,t):
  O[0]+=Z[0]
  return p
 def Y(p,b):
- try:
-  r=q.Request(U+p,data=json.dumps(b).encode())
-  with q.urlopen(r) as s:return json.load(s)
- except Exception:raise
+ r=q.Request(U+p,data=json.dumps(b).encode())
+ with q.urlopen(r) as s:return json.load(s)
 while 1:
  a=Y("/game",{})
  if a["status"]=="done":break
