@@ -2,7 +2,6 @@ import json,os,urllib.request as q
 U=os.environ["MAKEFUN_ENV_URL"]
 N=[60000];O=[0]
 M=0xFFFFFFFF
-K=tuple("abcdefgh"[(i&3)*2+((i>>2)&1)]+str((i>>2)+1)for i in range(32))
 J=[[] for _ in range(32)];B=[[] for _ in range(32)];W=[[] for _ in range(32)];S=[[] for _ in range(32)];A=[[] for _ in range(32)];C=[[] for _ in range(32)]
 for i in range(32):
  r=i>>2;f=(i&3)*2+(r&1)
@@ -48,7 +47,7 @@ def E(a,b,c,d):
   while x:
    l=x&-x;s=l.bit_length()-1;x^=l;e+=v+T[31-s if v<0 else s]
  return e
-T={};Z=[0]
+T={};Z=[0];G=[0]*16
 class X(Exception):pass
 def V(bm,bk,wm,wk,t,a,b):
  Z[0]+=1
@@ -61,7 +60,7 @@ def V(bm,bk,wm,wk,t,a,b):
   if v>=b:return b
   if v>a:a=v
  return a
-def R(bm,bk,wm,wk,t,d,a,b):
+def R(bm,bk,wm,wk,t,d,a,b,w):
  Z[0]+=1
  if Z[0]>N[0]:raise X
  k=(bm,bk,wm,wk,t);y=T.get(k)
@@ -77,15 +76,18 @@ def R(bm,bk,wm,wk,t,d,a,b):
   for z in m:
    if len(z[0])>2 or z[0][1]-z[0][0]in(6,8,10,-6,-8,-10):break
   else:
-   v=-R(bm,bk,wm,wk,not t,d-3,-b,1-b)
+   v=-R(bm,bk,wm,wk,not t,d-3,-b,1-b,w+1)
    if v>=b:return b
- m.sort(key=lambda z:(0,0)if y and z[0]==y[3] else(1,-len(z[0]))if z[0][1]-z[0][0]in(6,8,10,-6,-8,-10)else(2,0))
+ m.sort(key=lambda z:(0,0)if y and z[0]==y[3] else(1,-len(z[0]))if z[0][1]-z[0][0]in(6,8,10,-6,-8,-10)else(2,0)if z[0]==G[w]else(3,0))
  s=-100000;p=m[0][0];c=a
  for z in m:
-  v=-R(z[1],z[2],z[3],z[4],not t,d-1,-b,-c)
+  v=-R(z[1],z[2],z[3],z[4],not t,d-1,-b,-c,w+1)
   if v>s:s=v;p=z[0]
   if v>c:c=v
-  if c>=b:break
+  if c>=b:
+   h=z[0]
+   if len(h)==2 and h[1]-h[0]not in(6,8,10,-6,-8,-10):G[w]=h
+   break
  T[k]=(d,s,0 if s<=a else 1 if s>=b else 2,p)
  return s
 def H(bm,bk,wm,wk,t):
@@ -98,7 +100,7 @@ def H(bm,bk,wm,wk,t):
   try:
    m.sort(key=lambda z:0 if z[0]==p else 1);s=-100000;c=-100000;r=p
    for z in m:
-    v=-R(z[1],z[2],z[3],z[4],not t,d-1,-100000,-c)
+    v=-R(z[1],z[2],z[3],z[4],not t,d-1,-100000,-c,1)
     if v>s:s=v;r=z[0]
     if v>c:c=v
    p=r
@@ -119,7 +121,6 @@ while 1:
    j="bBwW".find(ch)
    if j>=0:D[j]|=1<<i
   bm,bk,wm,wk=D;t=s[1]=="b";v=H(bm,bk,wm,wk,t)
-  mv="".join(K[x]for x in v) if v else a["legal_moves"][0]
+  mv="".join("abcdefgh"[(x&3)*2+((x>>2)&1)]+str((x>>2)+1)for x in v) if v else a["legal_moves"][0]
   if mv not in a["legal_moves"]:mv=a["legal_moves"][0]
   a=Y("/move",{"game":a["game"],"move":mv})
-print(a["wins"],a["draws"],a["losses"])
