@@ -74,7 +74,7 @@ def R(bm,bk,wm,wk,t,d,a,b,w):
  if not m:return -100000-d
  if d>2 and b<99000 and bin(bm|bk|wm|wk).count("1")>9:
   for z in m:
-   if len(z[0])>2 or z[0][1]-z[0][0]in(6,8,10,-6,-8,-10):break
+   if len(z[0])!=2 or z[0][1]-z[0][0]in(6,8,10,-6,-8,-10):break
   else:
    v=-R(bm,bk,wm,wk,not t,d-3,-b,1-b,w+1)
    if v>=b:return b
