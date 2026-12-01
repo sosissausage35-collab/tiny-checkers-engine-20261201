@@ -74,11 +74,11 @@ def R(bm,bk,wm,wk,t,d,a,b,w):
  if not m:return -100000-d
  if d>2 and b<99000 and bin(bm|bk|wm|wk).count("1")>9:
   for z in m:
-   if len(z[0])>2 or z[0][1]-z[0][0]in(6,8,10,-6,-8,-10):break
+   if len(z[0])>2 or z[0][1]-z[0][0]in(7,9,-7,-9):break
   else:
    v=-R(bm,bk,wm,wk,not t,d-3,-b,1-b,w+1)
    if v>=b:return b
- m.sort(key=lambda z:(0,0)if y and z[0]==y[3] else(1,-len(z[0]))if z[0][1]-z[0][0]in(6,8,10,-6,-8,-10)else(2,0)if z[0]==G[w]else(3,0))
+ m.sort(key=lambda z:(0,0)if y and z[0]==y[3] else(1,-len(z[0]))if z[0][1]-z[0][0]in(7,9,-7,-9)else(2,0)if z[0]==G[w]else(3,0))
  s=-100000;p=m[0][0];c=a
  for z in m:
   v=-R(z[1],z[2],z[3],z[4],not t,d-1,-b,-c,w+1)
@@ -86,7 +86,7 @@ def R(bm,bk,wm,wk,t,d,a,b,w):
   if v>c:c=v
   if c>=b:
    h=z[0]
-   if len(h)==2 and h[1]-h[0]not in(6,8,10,-6,-8,-10):G[w]=h
+   if len(h)==2 and h[1]-h[0]not in(7,9,-7,-9):G[w]=h
    break
  T[k]=(d,s,0 if s<=a else 1 if s>=b else 2,p)
  return s
